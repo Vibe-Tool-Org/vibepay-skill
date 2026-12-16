@@ -1,0 +1,20 @@
+{
+  "name": "vibepay",
+  "owner": {
+    "name": "Abu Sayed",
+    "url": "https://vibetool.org"
+  },
+  "plugins": [
+    {
+      "name": "vibepay",
+      "source": "./",
+      "description": "Agent skill and MCP server for VibePay (payment.vibetool.org): set up wallets, a phone and webhooks, get API keys and run test payments.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://payment.vibetool.org/docs/mcp"
+    }
+  ],
+  "metadata": {
+    "description": "Agent skill and MCP server for VibePay, bKash, Nagad, Rocket and Upay payment verification for websites in Bangladesh."
+  }
+}
