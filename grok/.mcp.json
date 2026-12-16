@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vibepay": {
+      "type": "http",
+      "url": "https://payment.vibetool.org/mcp",
+      "headers": {
+        "Authorization": "Bearer ${VIBEPAY_MCP_TOKEN}"
+      }
+    }
+  }
+}

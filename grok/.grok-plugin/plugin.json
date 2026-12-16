@@ -1,0 +1,22 @@
+{
+  "name": "vibepay",
+  "displayName": "VibePay",
+  "version": "1.0.0",
+  "description": "Agent skill and MCP server for VibePay: set up bKash, Nagad, Rocket and Upay payment verification for a website, add wallet numbers and a phone, and run test...",
+  "author": {
+    "name": "VibeTool",
+    "url": "https://vibetool.org"
+  },
+  "homepage": "https://payment.vibetool.org/docs/mcp",
+  "repository": "https://github.com/Vibe-Tool-Org/vibepay-skill",
+  "license": "MIT",
+  "keywords": [
+    "payments",
+    "bkash",
+    "nagad",
+    "rocket",
+    "upay",
+    "bangladesh",
+    "mcp"
+  ]
+}

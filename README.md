@@ -67,3 +67,11 @@ The same skill is published by the site for installers that read the Agent Skill
 ## License
 
 MIT. See `LICENSE`.
+
+## Antigravity and Grok Build
+
+This repository is also an Antigravity plugin (`plugin.json` and `mcp_config.json` at the root) and a Grok Build plugin (the `grok/` folder, which reads your key from an environment variable).
+
+Clone it into `~/.gemini/config/plugins/` (or `.agents/plugins/` inside a workspace), or install it from a local folder with `agy plugin install ./folder`.
+
+Antigravity asks for your own key when you enable the plugin and stores it locally.
