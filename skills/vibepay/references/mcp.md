@@ -18,12 +18,10 @@ Send it as `Authorization: Bearer <credential>` (or `X-API-KEY`).
 
 ```bash
 # Claude Code
-claude mcp add --transport http vibepay https://payment.vibetool.org/mcp --header "Authorization: Bearer $VIBEPAY_TOKEN"
+claude mcp add --transport http vibepay https://payment.vibetool.org/mcp --header "Authorization: Bearer YOUR_VIBEPAY_TOKEN"
 ```
 
-Cursor (`~/.cursor/mcp.json`): `{"mcpServers":{"vibepay":{"url":"https://payment.vibetool.org/mcp","headers":{"Authorization":"Bearer ${env:VIBEPAY_TOKEN}"}}}}`
-
-Codex (`~/.codex/config.toml`): `[mcp_servers.vibepay]` with `url = "https://payment.vibetool.org/mcp"` and `bearer_token_env_var = "VIBEPAY_TOKEN"`.
+Cursor (`~/.cursor/mcp.json`): `{"mcpServers":{"vibepay":{"url":"https://payment.vibetool.org/mcp","headers":{"Authorization":"Bearer YOUR_VIBEPAY_TOKEN"}}}}`
 
 The Claude Code plugin (`/plugin marketplace add Vibe-Tool-Org/vibepay-skill`, then `/plugin install vibepay@vibepay`) installs this skill and the connection together and asks for the token once.
 

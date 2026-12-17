@@ -22,7 +22,7 @@ VibePay lets a website take bKash, Nagad, Rocket and Upay payments straight into
 
 ## Step 0: get access without exposing a secret
 
-1. Ask the user for access only through their usual secret route: an environment variable such as `VIBEPAY_TOKEN`, a git-ignored `.env`, or the MCP client's own header setting. Do not ask them to paste a key into the chat. Never print a key, log it or write it into a file that is committed.
+1. Ask the user for access only through their usual secret route: the sign-in window the client opens (OAuth), or the MCP client's own header setting. Do not ask them to paste a key into the chat. Never print a key, log it or write it into a file that is committed.
 2. If they have no token: Panel, Developers & API, AI agents (MCP), name it, tick "Test payments" and "Set up brands, wallets, phones", Create. It is shown once. Leave "Live key" off unless it is really needed.
 3. Prefer the MCP tools when the `vibepay` MCP server is connected (see `references/mcp.md`). Without MCP, use the panel steps in `references/setup-guide.md` and the REST API in `references/api-and-webhooks.md`.
 

@@ -2,10 +2,7 @@
   "mcpServers": {
     "vibepay": {
       "type": "http",
-      "url": "https://payment.vibetool.org/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
+      "url": "https://payment.vibetool.org/mcp"
     }
   }
 }

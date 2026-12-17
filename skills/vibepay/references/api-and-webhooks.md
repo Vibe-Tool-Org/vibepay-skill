@@ -46,7 +46,7 @@ Respond with any 2xx within 10 seconds. Failed deliveries are retried after 1 mi
 
 ```php
 $raw = file_get_contents('php://input');
-$expected = 'sha256=' . hash_hmac('sha256', $raw, getenv('VIBEPAY_WEBHOOK_SECRET'));
+$expected = 'sha256=' . hash_hmac('sha256', $raw, 'YOUR_VIBEPAY_WEBHOOK_SECRET');
 if (!hash_equals($expected, $_SERVER['HTTP_X_VIBEPAY_SIGNATURE'] ?? '')) { http_response_code(401); exit; }
 ```
 

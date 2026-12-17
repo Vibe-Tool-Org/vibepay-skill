@@ -2,7 +2,7 @@
 
 Pattern for every stack: (1) create the payment **on the server** with the brand key from configuration, (2) redirect the customer to `payment_url`, (3) on the return URL verify the payment with the invoice id, (4) also handle the webhook, because customers sometimes close the tab. Fulfil an order only when `status` is `COMPLETED` and the order, amount and `mode` match. Keep the order id in `metadata`.
 
-Config names used below: `VIBEPAY_API_KEY` (TEST key while building, LIVE key in production), `VIBEPAY_WEBHOOK_SECRET` (`whsec_...`), base `https://payment.vibetool.org/api/v1`. Get the test key with the `get_api_keys` tool or in the panel under Developers & API. Never commit them.
+Values used below: the API key (TEST key while building, LIVE key in production), the webhook secret (`whsec_...`), base `https://payment.vibetool.org/api/v1`. Get the test key with the `get_api_keys` tool or in the panel under Developers & API. Never commit them.
 
 ## PHP
 
@@ -10,7 +10,7 @@ Config names used below: `VIBEPAY_API_KEY` (TEST key while building, LIVE key in
 function vibepay(string $method, string $path, array $body = []): array {
     $ch = curl_init('https://payment.vibetool.org/api/v1' . $path);
     curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_CUSTOMREQUEST => $method,
-        CURLOPT_HTTPHEADER => ['X-API-KEY: ' . getenv('VIBEPAY_API_KEY'), 'Content-Type: application/json'],
+        CURLOPT_HTTPHEADER => ['X-API-KEY: ' . 'YOUR_VIBEPAY_API_KEY', 'Content-Type: application/json'],
         CURLOPT_POSTFIELDS => $body ? json_encode($body) : null]);
     $res = json_decode((string) curl_exec($ch), true) ?: [];
     curl_close($ch);
@@ -35,14 +35,14 @@ Webhook handler: verify the signature on the raw body (see `api-and-webhooks.md`
 
 ## Laravel
 
-Put the key in `.env` and `config/services.php` (`'vibepay' => ['key' => env('VIBEPAY_API_KEY'), 'secret' => env('VIBEPAY_WEBHOOK_SECRET')]`). Use `Http::withHeaders(['X-API-KEY' => config('services.vibepay.key')])->post('https://payment.vibetool.org/api/v1/checkout', [...])->json()`. Exclude the webhook route from CSRF (`->withoutMiddleware(VerifyCsrfToken::class)` or the `validateCsrfTokens(except: [...])` list). Verify the signature with `hash_equals('sha256='.hash_hmac('sha256', $request->getContent(), config('services.vibepay.secret')), $request->header('X-VibePay-Signature'))`. Do the order update in a transaction and skip it if the order is already paid.
+Put the key in your private configuration and `config/services.php` (`'vibepay' => ['key' => 'YOUR_VIBEPAY_API_KEY', 'secret' => 'YOUR_VIBEPAY_WEBHOOK_SECRET']`). Use `Http::withHeaders(['X-API-KEY' => config('services.vibepay.key')])->post('https://payment.vibetool.org/api/v1/checkout', [...])->json()`. Exclude the webhook route from CSRF (`->withoutMiddleware(VerifyCsrfToken::class)` or the `validateCsrfTokens(except: [...])` list). Verify the signature with `hash_equals('sha256='.hash_hmac('sha256', $request->getContent(), config('services.vibepay.secret')), $request->header('X-VibePay-Signature'))`. Do the order update in a transaction and skip it if the order is already paid.
 
 ## Node.js (Express)
 
 ```js
 const api = 'https://payment.vibetool.org/api/v1';
 const call = async (path, body) => (await fetch(api + path, { method: body ? 'POST' : 'GET',
-  headers: { 'X-API-KEY': process.env.VIBEPAY_API_KEY, 'Content-Type': 'application/json' },
+  headers: { 'X-API-KEY': 'YOUR_VIBEPAY_API_KEY', 'Content-Type': 'application/json' },
   body: body ? JSON.stringify(body) : undefined })).json();
 
 app.post('/pay', async (req, res) => {
@@ -58,7 +58,7 @@ app.get('/payment/return', async (req, res) => {
 });
 const crypto = require('crypto');
 app.post('/payment/webhook', express.raw({ type: 'application/json' }), (req, res) => {   // raw body for the signature
-  const expected = 'sha256=' + crypto.createHmac('sha256', process.env.VIBEPAY_WEBHOOK_SECRET).update(req.body).digest('hex');
+  const expected = 'sha256=' + crypto.createHmac('sha256', 'YOUR_VIBEPAY_WEBHOOK_SECRET').update(req.body).digest('hex');
   const got = req.get('X-VibePay-Signature') || '';
   if (got.length !== expected.length || !crypto.timingSafeEqual(Buffer.from(got), Buffer.from(expected))) return res.sendStatus(401);
   const event = JSON.parse(req.body.toString());
@@ -74,7 +74,7 @@ Next.js: do the same inside Route Handlers (`app/api/pay/route.ts`); read the we
 import os, hmac, hashlib, requests
 from flask import Flask, request, redirect, abort
 API = 'https://payment.vibetool.org/api/v1'
-H = {'X-API-KEY': os.environ['VIBEPAY_API_KEY']}
+H = {'X-API-KEY': "YOUR_VIBEPAY_API_KEY"}
 
 @app.post('/pay')
 def pay():
@@ -87,7 +87,7 @@ def pay():
 @app.post('/payment/webhook')
 def webhook():
     raw = request.get_data()
-    expected = 'sha256=' + hmac.new(os.environ['VIBEPAY_WEBHOOK_SECRET'].encode(), raw, hashlib.sha256).hexdigest()
+    expected = 'sha256=' + hmac.new("YOUR_VIBEPAY_WEBHOOK_SECRET".encode(), raw, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, request.headers.get('X-VibePay-Signature', '')): abort(401)
     return '', 200
 ```
