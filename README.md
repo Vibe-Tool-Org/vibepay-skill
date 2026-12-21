@@ -1,5 +1,7 @@
 # VibePay: agent skill and MCP server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/vibe-tool-org/vibepay-skill)](https://m8ven.ai/mcp/vibe-tool-org/vibepay-skill?s=readme)
+
 [VibePay](https://payment.vibetool.org) confirms bKash, Nagad, Rocket and Upay payments for websites in Bangladesh. The customer pays to the merchant's own wallet number, an Android phone forwards the wallet SMS, and VibePay matches the transaction id and amount and confirms the order in seconds. VibePay never holds the money.
 
 This repository holds what an AI agent needs to set it up and test it:
