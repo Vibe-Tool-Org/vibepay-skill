@@ -1,4 +1,6 @@
 # VibePay: agent skill and MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vibe-tool-org-vibepay-skill-dc506880/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vibe-tool-org-vibepay-skill-dc506880)
+
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/vibe-tool-org/vibepay-skill)](https://m8ven.ai/mcp/vibe-tool-org/vibepay-skill?s=readme)
 
